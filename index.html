@@ -340,113 +340,138 @@
 <footer id="footer" class="footer-section" data-aos="fade-up">
     <div class="footer-container">
       <div class="footer-logo" data-aos="fade-right" data-aos-delay="100">
-        <img src="images/logos-footer.png" alt="logo of CVenesca Group LLC for the footer" loading="lazy">
+        <img src="images/logos-footer.png" alt="CVenesca Group LLC" loading="lazy">
       </div>
       <div class="footer-social" data-aos="zoom-in" data-aos-delay="200">
-        <a href="https://www.facebook.com/cvenesca" target="_blank" rel="noopener noreferrer" aria-label="Visita nuestra página de Facebook">
-          <img src="images/icon-facebook.svg" alt="Icono de Facebook">
+        <a href="https://www.facebook.com/cvenesca" target="_blank" rel="noopener noreferrer" aria-label="Facebook de CVenesca Group LLC">
+          <img src="images/icon-facebook.svg" alt="Facebook">
         </a>
-        <a href="https://www.instagram.com/cvenesca" target="_blank" rel="noopener noreferrer" aria-label="Visita nuestro perfil de Instagram">
-          <img src="images/icon-instagram.svg" alt="Icono de Instagram">
+        <a href="https://www.instagram.com/cvenesca" target="_blank" rel="noopener noreferrer" aria-label="Instagram de CVenesca Group LLC">
+          <img src="images/icon-instagram.svg" alt="Instagram">
         </a>
-        <a href="https://www.linkedin.com/in/cvenesca-group-llc-4305b0381" target="_blank" rel="noopener noreferrer" aria-label="Visita nuestra página de LinkedIn">
-          <img src="images/icon-linkedin.svg" alt="Icono de LinkedIn">
+        <a href="https://www.linkedin.com/in/cvenesca-group-llc-4305b0381" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de CVenesca Group LLC">
+          <img src="images/icon-linkedin.svg" alt="LinkedIn">
         </a>
-        <a href="mailto:info@cvenesca.com" aria-label="Envíanos un correo electrónico">
-          <img src="images/icon-mail.svg" alt="Icono de Correo">
+        <a href="mailto:info@cvenesca.com" aria-label="Correo electrónico de CVenesca Group LLC">
+          <img src="images/icon-mail.svg" alt="Correo">
         </a>
       </div>
       <div class="footer-credit" data-aos="fade-left" data-aos-delay="300">
-        <p>&copy; 2025 CVenesca Group LLC. Todos los derechos reservados.</p>
-        <p>Nuevo Mexico / Albuquerque / USA.</p>
-        <a href="politica-de-privacidad.html" class="cv-footer-link">Política de Privacidad</a>        
+        <p>&copy; 2026 CVenesca Group LLC. Todos los derechos reservados.</p>
+        <p>Albuquerque, Nuevo México, EE. UU. — Referencia NAICS 541611</p>
+        <p class="footer-compliance">Actividad limitada a originación, estructuración y gestión comercial; sin custodia de fondos ni intermediación bancaria regulada.</p>
+        <a href="politica-de-privacidad.html" class="cv-footer-link">Política de Privacidad</a>
       </div>
     </div>
-  </footer>
-  
+</footer>
+
 <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
 <script>
     AOS.init({
         duration: 1000,
-        once: false, // Esto hace que las animaciones se disparen solo una vez al entrar en el viewport
+        once: true
     });
-// Código existente...
 
-// Nuevo código para el menú de escritorio
-const navDropdownToggle = document.querySelector('.nav-dropdown-toggle');
-const dropdownMenu = document.querySelector('.dropdown-menu');
+    const navDropdownToggle = document.querySelector('.nav-dropdown-toggle');
+    const dropdownMenu = document.querySelector('.dropdown-menu');
 
-if (navDropdownToggle && dropdownMenu) {
-    navDropdownToggle.addEventListener('click', (event) => {
-        event.preventDefault(); // Esta línea es clave
-        dropdownMenu.classList.toggle('is-active'); // O la clase que uses para mostrar
-        // ...
-    });
-}
-
-// Cierra el menú de escritorio cuando se hace clic fuera o en un enlace del submenú
-if (dropdownMenu) {
-    dropdownMenu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            dropdownMenu.classList.remove('is-active');
-            if (navDropdownToggle) navDropdownToggle.querySelector('svg').classList.remove('rotate-180');
+    if (navDropdownToggle && dropdownMenu) {
+        navDropdownToggle.addEventListener('click', (event) => {
+            event.preventDefault();
+            const isOpen = dropdownMenu.classList.toggle('is-active');
+            navDropdownToggle.setAttribute('aria-expanded', String(isOpen));
         });
-    });
-}
-document.addEventListener('click', (event) => {
-    const isClickInsideNavDropdown = (navDropdownToggle && navDropdownToggle.contains(event.target)) || (dropdownMenu && dropdownMenu.contains(event.target));
-    if (!isClickInsideNavDropdown && dropdownMenu && dropdownMenu.classList.contains('is-active')) {
-        dropdownMenu.classList.remove('is-active');
-        if (navDropdownToggle) navDropdownToggle.querySelector('svg').classList.remove('rotate-180');
+
+        dropdownMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                dropdownMenu.classList.remove('is-active');
+                navDropdownToggle.setAttribute('aria-expanded', 'false');
+                const arrow = navDropdownToggle.querySelector('svg');
+                if (arrow) arrow.classList.remove('rotate-180');
+            });
+        });
     }
-});
-// ... (el resto de tu código JavaScript actual)
-    // Asegúrate de que los elementos existan antes de intentar obtenerlos
+
+    document.addEventListener('click', (event) => {
+        const isClickInsideNavDropdown =
+            (navDropdownToggle && navDropdownToggle.contains(event.target)) ||
+            (dropdownMenu && dropdownMenu.contains(event.target));
+
+        if (!isClickInsideNavDropdown && dropdownMenu && dropdownMenu.classList.contains('is-active')) {
+            dropdownMenu.classList.remove('is-active');
+            if (navDropdownToggle) {
+                navDropdownToggle.setAttribute('aria-expanded', 'false');
+                const arrow = navDropdownToggle.querySelector('svg');
+                if (arrow) arrow.classList.remove('rotate-180');
+            }
+        }
+    });
+
     const mobileMenuButton = document.getElementById('mobile-menu-button');
     const mobileMenu = document.getElementById('mobile-menu');
     const mobileServicesButton = document.getElementById('mobile-services-button');
     const mobileSubmenu = document.getElementById('mobile-submenu');
 
-    // Verifica si los elementos existen para evitar errores en la consola
     if (mobileMenuButton && mobileMenu) {
         mobileMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.toggle('is-active');
-            mobileMenuButton.querySelector('svg').classList.toggle('is-active');
+            const isOpen = mobileMenu.classList.toggle('is-active');
+            mobileMenuButton.setAttribute('aria-expanded', String(isOpen));
+            const icon = mobileMenuButton.querySelector('svg');
+            if (icon) icon.classList.toggle('is-active', isOpen);
         });
     }
 
     if (mobileServicesButton && mobileSubmenu) {
         mobileServicesButton.addEventListener('click', () => {
-            mobileSubmenu.classList.toggle('is-active');
-            mobileServicesButton.querySelector('svg').classList.toggle('rotate-180');
+            const isOpen = mobileSubmenu.classList.toggle('is-active');
+            mobileServicesButton.setAttribute('aria-expanded', String(isOpen));
+            const arrow = mobileServicesButton.querySelector('svg');
+            if (arrow) arrow.classList.toggle('rotate-180', isOpen);
         });
     }
 
-    // Cierra el menú móvil cuando se hace clic en un enlace
     if (mobileMenu) {
         mobileMenu.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
                 mobileMenu.classList.remove('is-active');
-                if (mobileSubmenu) mobileSubmenu.classList.remove('is-active'); // También oculta el submenú
-                if (mobileServicesButton) mobileServicesButton.querySelector('svg').classList.remove('rotate-180'); // Restablece la flecha
-                if (mobileMenuButton) mobileMenuButton.querySelector('svg').classList.remove('is-active');
+                if (mobileMenuButton) {
+                    mobileMenuButton.setAttribute('aria-expanded', 'false');
+                    const icon = mobileMenuButton.querySelector('svg');
+                    if (icon) icon.classList.remove('is-active');
+                }
+                if (mobileSubmenu) mobileSubmenu.classList.remove('is-active');
+                if (mobileServicesButton) {
+                    mobileServicesButton.setAttribute('aria-expanded', 'false');
+                    const arrow = mobileServicesButton.querySelector('svg');
+                    if (arrow) arrow.classList.remove('rotate-180');
+                }
             });
         });
     }
 
-    // Cierra el menú móvil al hacer clic fuera
     document.addEventListener('click', (event) => {
-        const isClickInsideMenu = (mobileMenu && mobileMenu.contains(event.target)) || (mobileMenuButton && mobileMenuButton.contains(event.target));
+        const isClickInsideMenu =
+            (mobileMenu && mobileMenu.contains(event.target)) ||
+            (mobileMenuButton && mobileMenuButton.contains(event.target));
+
         if (!isClickInsideMenu && mobileMenu && mobileMenu.classList.contains('is-active')) {
             mobileMenu.classList.remove('is-active');
+            if (mobileMenuButton) {
+                mobileMenuButton.setAttribute('aria-expanded', 'false');
+                const icon = mobileMenuButton.querySelector('svg');
+                if (icon) icon.classList.remove('is-active');
+            }
             if (mobileSubmenu) mobileSubmenu.classList.remove('is-active');
-            if (mobileServicesButton) mobileServicesButton.querySelector('svg').classList.remove('rotate-180');
-            if (mobileMenuButton) mobileMenuButton.querySelector('svg').classList.remove('is-active');
+            if (mobileServicesButton) {
+                mobileServicesButton.setAttribute('aria-expanded', 'false');
+                const arrow = mobileServicesButton.querySelector('svg');
+                if (arrow) arrow.classList.remove('rotate-180');
+            }
         }
     });
-  </script>
-  </body>
-  </html>
+</script>
+</body>
+</html>
  
 
 
