@@ -65,35 +65,33 @@
 
 <body class="font-lato">
 <header class="main-header">
-    <nav class="navbar container">
+    <nav class="navbar container" aria-label="Navegación principal">
         <div class="navbar-brand">
-            <img src="images/logos-footer-1.webp" alt="Logo CVenesca" class="navbar-logo">
+            <a href="#inicio">
+                <img src="images/logos-footer-1.webp" alt="CVenesca Group LLC" class="navbar-logo">
+            </a>
         </div>
         <ul class="nav-links">
-    <li><a href="#inicio">Inicio</a></li>
-    <li><a href="#quienes-somos">Quiénes Somos</a></li>
-    <li><a href="#mision-vision-valores">Misión y Visión</a></li>
-    <li><a href="#icumsa">Icumsa / Azúcar</a></li>
-    <li><a href="#aves">Aves</a></li>
-    
-    <li class="nav-dropdown">
-        <a href="#servicios" class="nav-dropdown-toggle">
-            Servicios
-            <svg class="dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-        </a>
-        <ul class="dropdown-menu">
-            <li><a href="#servicios">Nuestros Servicios</a></li>
-            <li><a href="#procedimientos">Procedimientos de Ventas</a></li>
-            <li><a href="#informacion">Información</a></li>
-            <li><a href="#estructura-financiera">Estructura Financiera</a></li>
-            <li><a href="#banner-bienes">Bienes Esenciales</a></li>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#quienes-somos">Quiénes Somos</a></li>
+            <li><a href="#icumsa">ICUMSA</a></li>
+            <li class="nav-dropdown">
+                <a href="#servicios" class="nav-dropdown-toggle">
+                    Alcance
+                    <svg class="dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="#servicios">Mandato y Funciones</a></li>
+                    <li><a href="#mision-vision-valores">Misión y Visión</a></li>
+                    <li><a href="#informacion">Documentación</a></li>
+                </ul>
+            </li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="/en/" lang="en">EN</a></li>
         </ul>
-    </li>
-    <li><a href="#contacto">Contacto</a></li>
-</ul>
         <div class="mobile-menu-button-wrapper">
-            <button id="mobile-menu-button" class="mobile-menu-button">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            <button id="mobile-menu-button" type="button" class="mobile-menu-button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
             </button>
         </div>
     </nav>
@@ -101,26 +99,24 @@
         <ul class="mobile-nav-links">
             <li><a href="#inicio">Inicio</a></li>
             <li><a href="#quienes-somos">Quiénes Somos</a></li>
-            <li><a href="#mision-vision-valores">Misión y Visión</a></li>
-            <li><a href="#icumsa">Icumsa / Azúcar</a></li>
-            <li><a href="#aves">Aves</a></li>
+            <li><a href="#icumsa">ICUMSA</a></li>
             <li class="mobile-dropdown">
-                <button id="mobile-services-button" class="mobile-dropdown-toggle">
-                    Servicios
-                    <svg class="dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                <button id="mobile-services-button" type="button" class="mobile-dropdown-toggle" aria-expanded="false" aria-controls="mobile-submenu">
+                    Alcance
+                    <svg class="dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                 </button>
                 <ul id="mobile-submenu" class="mobile-submenu">
-                    <li><a href="#servicios">Nuestros Servicios</a></li>
-                    <li><a href="#procedimientos">Procedimientos de Ventas</a></li>
-                    <li><a href="#estructura-financiera">Estructura Financiera</a></li>
-                    <li><a href="#informacion">Información</a></li>
-                    <li><a href="#banner-bienes">Bienes Esenciales</a></li>
+                    <li><a href="#servicios">Mandato y Funciones</a></li>
+                    <li><a href="#mision-vision-valores">Misión y Visión</a></li>
+                    <li><a href="#informacion">Documentación</a></li>
                 </ul>
             </li>
             <li><a href="#contacto">Contacto</a></li>
+            <li><a href="/en/" lang="en">English (EN)</a></li>
         </ul>
     </div>
 </header>
+    
    <section id="inicio" class="hero-section">
     <!-- Imagen y superposición de fondo -->
     <img src="images/portada-cvenesca.webp" alt="Cover" class="hero-bg">
